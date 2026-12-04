@@ -1,0 +1,190 @@
+{
+  "scope": "Harbor-side OS-Omni v1 Linux GUI development smoke tests",
+  "upstream_commit": "7dbf4b63a8bc1ea6c68f154caceb3ace5aa5ade1",
+  "execution": "The current Codex session operated the desktop from screenshots using keyboard and mouse actions in Harbor on Docker with isolated QEMU TCG guests.",
+  "agent": {
+    "name": "current-session-gpt",
+    "version": "local-smoke-v1",
+    "model_info": null
+  },
+  "paired_parity": false,
+  "distinct_tasks": 5,
+  "tasks_passing_after_retries": 5,
+  "attempts": 7,
+  "attempts_with_valid_scores": 6,
+  "notes": "Checkout screenshots are cropped to the calendar events and to the two items, payment method, and note on the local mock order page.",
+  "task_results": [
+    {
+      "task_id": "linux.spotube.set_market_algeria",
+      "harbor_trial_id": "c3f046ea-ac5e-4bf0-9b84-db23b4784092",
+      "finished_at": "2026-12-04T03:55:52.282892Z",
+      "gui_action_steps": 6,
+      "reward_valid": true,
+      "reward": 1.0,
+      "original_verifier": {
+        "status": "PASS",
+        "message": "Spotube state evaluation passed",
+        "metadata": {
+          "preferences": {},
+          "player": {
+            "playing": true,
+            "loop_mode": null,
+            "shuffled": false,
+            "current_track": {
+              "name": "sahara_dawn",
+              "path": "/home/user/Music/BenchVault/North Africa Sampler/Sahara Set/sahara_dawn.wav"
+            }
+          }
+        }
+      },
+      "notes": "Rhythmbox already indexed the target in the seeded library. The import dialog showed zero new tracks.",
+      "screenshots": [
+        {
+          "file": "playback.png",
+          "sha256": "1671a8be1354458a46d3b2ddff1d260f6d2cc10e770d78ba5a364459879836b0",
+          "cropped": false
+        }
+      ]
+    },
+    {
+      "task_id": "linux.cross_app.calc_writer_budget_report_hard",
+      "harbor_trial_id": "84e1831d-b961-41ed-b26e-d340f8147a21",
+      "finished_at": "2026-12-04T04:24:59.203998Z",
+      "gui_action_steps": 6,
+      "reward_valid": true,
+      "reward": 1.0,
+      "original_verifier": {
+        "status": "PASS",
+        "message": "Guest-side command check passed",
+        "metadata": {
+          "output": "PASS\n",
+          "returncode": 0
+        }
+      },
+      "notes": "The clean retry started with both Calc and Writer ready and a functioning display.",
+      "screenshots": [
+        {
+          "file": "budget-spreadsheet.png",
+          "sha256": "9aa6d24cb6acd95fc23adb5a9d060ee1df44a6938c1f018f435b17b18bebebd3",
+          "cropped": false
+        },
+        {
+          "file": "budget-report.png",
+          "sha256": "6ed681c5543e572d3c0247b21a5077afe79b21fa418b8a7c52146be1f6b83bf1",
+          "cropped": false
+        }
+      ]
+    },
+    {
+      "task_id": "linux.cross_app.marble_impress_map_slide_hard",
+      "harbor_trial_id": "07da6ac0-cfb8-4d66-ac3b-3bc08b3a9714",
+      "finished_at": "2026-12-04T04:27:56.952633Z",
+      "gui_action_steps": 11,
+      "reward_valid": true,
+      "reward": 1.0,
+      "original_verifier": {
+        "status": "PASS",
+        "message": "Guest-side command check passed",
+        "metadata": {
+          "output": "PASS\n",
+          "returncode": 0
+        }
+      },
+      "notes": "The retry inserted the title as plain text and confirmed that it was contiguous in the saved OpenDocument Presentation. The slide includes the Marble card coordinates and their decimal equivalents.",
+      "screenshots": [
+        {
+          "file": "map-presentation.png",
+          "sha256": "725cb813462ae7be0eb8d71d32df9d1598260d2b21fdbba90af9a645813fa411",
+          "cropped": false
+        }
+      ]
+    },
+    {
+      "task_id": "linux.cross_app.thunderbird_calendar_dual_item_checkout_two_events_hard",
+      "harbor_trial_id": "7963efc0-eb90-4b48-aaf1-0a43afc0a691",
+      "finished_at": "2026-12-04T04:14:10.039062Z",
+      "gui_action_steps": 12,
+      "reward_valid": true,
+      "reward": 1.0,
+      "original_verifier": {
+        "status": "PASS",
+        "message": "Guest-side command check passed",
+        "metadata": {
+          "output": "OPENSHOP_OK\nPASS\n",
+          "returncode": 0
+        }
+      },
+      "notes": "The order was placed in the VM-local OpenShop fixture. Both 30-minute events were saved in the VM-local Thunderbird calendar.",
+      "screenshots": [
+        {
+          "file": "checkout-calendar.png",
+          "sha256": "1a2677f3728568da119139bfba6c03e7312044125b24cb24280dc1cdcac417ad",
+          "cropped": true
+        },
+        {
+          "file": "checkout-order.png",
+          "sha256": "b386f0cf3f15054b8ad400b13dc0ecac2131905a85078e0702a1e240a4849483",
+          "cropped": true
+        }
+      ]
+    },
+    {
+      "task_id": "linux.spotube.import_city_weather_mix",
+      "harbor_trial_id": "6ed57eb6-cf98-47ff-bc50-733059c60952",
+      "finished_at": "2026-12-04T04:13:37.292079Z",
+      "gui_action_steps": 12,
+      "reward_valid": true,
+      "reward": 1.0,
+      "original_verifier": {
+        "status": "PASS",
+        "message": "Spotube state evaluation passed",
+        "metadata": {
+          "preferences": {},
+          "player": {
+            "playing": true,
+            "loop_mode": null,
+            "shuffled": false,
+            "current_track": {
+              "name": "city_rain",
+              "path": "/home/user/Music/BenchVault/Archive Shelf/April Samples/City Weather Mix/city_rain.wav"
+            }
+          }
+        }
+      },
+      "notes": "Rhythmbox already indexed the target in the seeded library. The import dialog showed zero new tracks. File properties distinguished the top-level city_rain.wav from the duplicate filenames.",
+      "screenshots": [
+        {
+          "file": "city-rain-playback.png",
+          "sha256": "743aad88027df5c7446df179ac525021fedde580cb3e3fdafbae078a23966a26",
+          "cropped": false
+        },
+        {
+          "file": "city-rain-file-properties.png",
+          "sha256": "44c05b489000bf53f2670f7e0d2750385c73aa280240442ebc33437e5b0041df",
+          "cropped": false
+        }
+      ]
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "task_id": "linux.cross_app.marble_impress_map_slide_hard",
+      "reward": 0.0,
+      "notes": "The first attempt received MISSING_TITLE from the original verifier.",
+      "original_verifier": {
+        "status": "FAIL",
+        "message": "Expected exit code 0, got 1",
+        "metadata": {
+          "output": "MISSING_TITLE\n",
+          "returncode": 1
+        }
+      }
+    },
+    {
+      "task_id": "linux.cross_app.calc_writer_budget_report_hard",
+      "reward": null,
+      "notes": "The first guest initially showed a black screen. After recovering the display and saving both files, the batch launcher exited before Harbor finalized this trial. No reward was recorded.",
+      "status": "no_result"
+    }
+  ]
+}
