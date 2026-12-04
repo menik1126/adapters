@@ -1,0 +1,36 @@
+{
+  "task_id": "linux.spotube.set_market_algeria",
+  "run_scope": "Harbor-side GUI development smoke test",
+  "job_id": "91cb2516-5325-4ce8-9e35-a4e4ad4ad27e",
+  "agent": {
+    "name": "current-session-gpt",
+    "version": "local-smoke-v1",
+    "model_info": null
+  },
+  "execution": "The current Codex session used screenshots and PyAutoGUI to operate a fresh QEMU guest in a Harbor Docker trial.",
+  "gui_steps": 6,
+  "reward": 1.0,
+  "reward_valid": true,
+  "exception": null,
+  "original_verifier": {
+    "status": "PASS",
+    "message": "Spotube state evaluation passed",
+    "metadata": {
+      "preferences": {},
+      "player": {
+        "playing": true,
+        "loop_mode": null,
+        "shuffled": false,
+        "current_track": {
+          "name": "sahara_dawn",
+          "path": "/home/user/Music/BenchVault/North Africa Sampler/Sahara Set/sahara_dawn.wav"
+        }
+      }
+    }
+  },
+  "observed_initial_state": "The target was already in the seeded library and the folder import UI reported zero new tracks.",
+  "screenshot": {
+    "file": "playback.png",
+    "sha256": "1671a8be1354458a46d3b2ddff1d260f6d2cc10e770d78ba5a364459879836b0"
+  }
+}
