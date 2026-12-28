@@ -1,0 +1,73 @@
+name: OS-Omni Linux KVM
+on:
+  push:
+    branches: [os-omni-pr79-kvm-ci]
+permissions:
+  contents: read
+jobs:
+  oracle:
+    if: github.repository == 'menik1126/adapters'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    env:
+      ADAPTER_SHA: 50d668c710e26c48ccbd0e67402652bfe7a7050e
+      OMNI_PROFILE: smoke
+      HARBOR_VERSION: 0.31.0
+      PYTHONDONTWRITEBYTECODE: '1'
+      DEBIAN_FRONTEND: noninteractive
+      DO_NOT_TRACK: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            src/os-omni
+            .github/omni-ci
+      - name: Check host and prepare a clean Linux v3 disk
+        env:
+          CI_HOST_KIND: ${{ runner.environment }}
+        run: bash .github/omni-ci/prepare.sh
+      - name: Generate tasks from the pinned benchmark
+        run: |
+          set -euo pipefail
+          opts=()
+          case "$OMNI_PROFILE" in
+            smoke) opts=(--task-ids linux-vscode-update-heading linux-calc-freeze-header-range) ;;
+            delta) opts=(--task-ids linux-deltachat-support-escalation) ;;
+            full) ;;
+            *) exit 2 ;;
+          esac
+          uv run --project src/os-omni --locked os-omni --source-dir "$RUNNER_TEMP/omni/upstream" \
+            --output-dir datasets/os-omni --require-oracles "${opts[@]}"
+          harbor --version
+          docker compose version
+          git rev-parse HEAD:src/os-omni/src/os_omni
+          docker build --progress=plain -t os-omni-kvm-probe:local "$(python -c 'from pathlib import Path; print(next(Path("datasets/os-omni").glob("linux-*/environment")))')"
+          docker run --rm --entrypoint qemu-system-x86_64 os-omni-kvm-probe:local --version
+          df -h .
+      - name: Cold-boot Harbor Oracle, no retries
+        timeout-minutes: 225
+        run: |
+          set -euo pipefail
+          export OS_OMNI_VM_DIR="$RUNNER_TEMP/omni/prepared"
+          read -r OS_OMNI_VM_SHA256 _ < "$RUNNER_TEMP/omni/linux.qcow2.sha256"
+          export OS_OMNI_VM_SHA256
+          unset OS_OMNI_ACCEL
+          mkdir -p evidence
+          python .github/omni-ci/check.py watch &
+          watch_pid=$!
+          trap 'kill "$watch_pid" 2>/dev/null || :' EXIT
+          harbor run -p datasets/os-omni -a oracle -e docker -n 2 -k 1 -r 0 \
+            --job-name kvm --jobs-dir jobs --quiet
+      - name: Check coverage, verdicts and clean job counts
+        if: always() && hashFiles('datasets/os-omni/generation_report.json') != ''
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" jobs || true
+          python .github/omni-ci/check.py report
+      - name: Publish only allowlisted job summaries
+        if: always() && hashFiles('evidence/*') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: os-omni-kvm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/
+          retention-days: 14
