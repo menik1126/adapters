@@ -13,10 +13,8 @@ adapter=$PWD/src/os-omni
 work="$RUNNER_TEMP/omni"
 mkdir -m 700 "$work"
 cd "$work"
-# The VMware chain and converted disk temporarily coexist. Release the
-# disposable runner's unused mobile, Haskell and .NET SDKs first.
-sudo rm -rf -- /usr/local/lib/android /usr/local/.ghcup /opt/ghc /usr/share/dotnet
-df -h .
+# The VMware chain and converted disk temporarily coexist.
+test "$(df -Pk . | awk 'NR==2 {print $4}')" -gt 66000000
 sudo apt-get update -q
 sudo apt-get install -y --no-install-recommends zstd qemu-utils libguestfs-tools \
   guestfs-tools python3-venv linux-image-virtual
@@ -58,17 +56,15 @@ runuser -u user -- env HOME=/home/user XDG_CONFIG_HOME=/home/user/.config \
   PIP_NO_INDEX=1 bash /var/tmp/prepare-guest.sh /var/tmp/runtime_server.py
 test -x /home/user/os-omni-runtime/start.sh
 test -s /home/user/.config/autostart/os-omni-runtime.desktop
-if test -e /home/user/.cache/helloworld_deltachat/seed_v2.tar.gz; then
-    echo 'cached' > /var/tmp/omni-seed-state
-else
-    echo 'uncached' > /var/tmp/omni-seed-state
-fi
+test ! -e /home/user/.cache/helloworld_deltachat/seed_v2.tar.gz
 GUEST
 sudo env LIBGUESTFS_BACKEND=direct virt-customize --no-network --format qcow2 -a "$disk" \
   --upload "$adapter/src/os_omni/guest/prepare-guest.sh:/var/tmp/prepare-guest.sh" \
   --upload "$work/runtime_server.py:/var/tmp/runtime_server.py" \
   --run "$work/provision.sh"
-sudo env LIBGUESTFS_BACKEND=direct virt-cat --format qcow2 -a "$disk" /var/tmp/omni-seed-state
+sudo env LIBGUESTFS_BACKEND=direct virt-cat --format=qcow2 -a "$disk" \
+  /opt/DeltaChat/resources/app.asar.unpacked/node_modules/@deltachat/stdio-rpc-server-linux-x64/package.json \
+  | python -c 'import json,sys; print("Delta Chat RPC",json.load(sys.stdin)["version"])' || echo 'No package metadata'
 sudo chown "$(id -u):$(id -g)" "$disk"
 qemu-img check -f qcow2 "$disk"
 chmod 0444 "$disk"

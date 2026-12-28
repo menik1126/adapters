@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 270
     env:
-      ADAPTER_SHA: 50d668c710e26c48ccbd0e67402652bfe7a7050e
+      ADAPTER_SHA: 2166b9040dc4d633b7edb459073728e1517e925c
       OMNI_PROFILE: smoke
       HARBOR_VERSION: 0.31.0
       PYTHONDONTWRITEBYTECODE: '1'
